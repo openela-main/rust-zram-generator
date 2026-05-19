@@ -1,14 +1,14 @@
 %global crate zram-generator
 
 Name:           rust-%{crate}
-Version:        0.3.2
-Release:        7%{?dist}
+Version:        1.1.2
+Release:        1%{?dist}
 Summary:        Systemd unit generator for zram swap devices
 
 License:        MIT
 URL:            https://crates.io/crates/%{crate}
 Source:         %{crates_source}
-Source1:        %{crate}-v%{version}-vendor.tar.gz
+Source1:        %{crate}-%{version}-vendor.tar.xz
 Source2:        zram-generator.conf
 Source3:        zram-generator.8
 Source4:        zram-generator.conf.5
@@ -40,7 +40,7 @@ cp -a %{S:2} .
 %build
 export SYSTEMD_UTIL_DIR=%{_systemd_util_dir}
 %cargo_build
-make systemd_service SYSTEMD_SYSTEM_UNIT_DIR=%{_unitdir} SYSTEMD_SYSTEM_GENERATOR_DIR=%{_systemdgeneratordir}
+%make_build SYSTEMD_SYSTEM_UNIT_DIR=%{_unitdir} SYSTEMD_SYSTEM_GENERATOR_DIR=%{_systemdgeneratordir} systemd-service
 cp -a %{S:3} %{S:4} man/
 
 %install
@@ -65,6 +65,9 @@ install -Dpm0644 -t %{buildroot}%{_mandir}/man5 man/zram-generator.conf.5
 %{_mandir}/man5/zram-generator.conf.5*
 
 %changelog
+* Fri Dec 12 2025 Michal Sekletár <msekleta@redhat.com> - 1.1.2-1
+- Rebase to version 1.1.2 (RHEL-118397)
+
 * Thu Aug 12 2021  <msekleta@redhat.com> - 0.3.2-7
 - Rebuild (#1990555)
 
